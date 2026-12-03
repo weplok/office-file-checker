@@ -1,0 +1,38 @@
+# Python environments and local verification
+.venv/
+.verify-venv/
+.clean-checkout/
+.tox/
+.nox/
+
+# Python build and cache files
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Test, lint, and type-check caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local logs and operating-system metadata
+*.log
+.DS_Store
+Thumbs.db
+
+# AI
+.agents

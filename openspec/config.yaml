@@ -1,0 +1,56 @@
+schema: spec-driven
+
+context: |
+  Product: FileChecker is a static web service that explains potential document behavior before a user opens a file.
+  Project state: greenfield; the Russian FileChecker-specification.md is the source of product requirements and no implementation exists yet.
+  Language: English for all project documentation, specifications, changes, code comments, and user-facing UI text.
+  OpenSpec artifacts must use the configured spec-driven workflow and testable SHALL requirements with WHEN/THEN scenarios.
+  Security: Never execute or open submitted documents in office software, never fetch external resources during analysis, and treat every upload as hostile input.
+  Product boundary: report potential behavior and analysis coverage; do not claim malware detection, observed execution, or absolute safety.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+rules:
+  proposal:
+    - State that the repository is greenfield and trace scope to FileChecker-specification.md.
+    - Keep the change focused on the web MVP; Android is out of scope unless explicitly requested.
+  specs:
+    - Write observable, testable behavior in English using SHALL and WHEN/THEN scenarios.
+    - Preserve the distinction between mechanism risk (0-4) and the project risk index (0-100).
+    - Never imply that a finding proves execution, infection, or absolute safety.
+    - Specify safe static parsing, no network access, resource limits, and incomplete-coverage reporting.
+  design:
+    - Explain trust boundaries, parser isolation, resource controls, and the report data flow.
+    - Treat the named Python libraries in the source specification as candidates, not mandatory dependencies.
+  tasks:
+    - Group implementation work by dependency and deliverable, with small verifiable tasks.
+    - Include tests and documentation within each group that introduces behavior.
+
+operations:
+  apply:
+    guidance:
+      - Implement only after the user explicitly requests applying the approved change.
+      - Keep parsing static and deny outbound network access from analyzers.
+  archive:
+    guidance:
+      - Archive only after all tracked tasks are complete and verification evidence is recorded.
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
